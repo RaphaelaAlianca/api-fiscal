@@ -11,19 +11,34 @@ const app = express()
 app.use(cors())
 app.use(express.json())
 
-// Middleware de segurança
+/**
+ * ✅ HEALTH CHECK (SEM AUTH)
+ */
+app.get('/healthz', (req, res) => {
+  res.json({ status: 'ok' })
+})
+
+/**
+ * 🔐 AUTH VIA x-api-key
+ */
 app.use((req, res, next) => {
-  const key = req.headers.authorization
-  if (key !== `Bearer ${process.env.API_KEY}`) {
+  const apiKey = req.headers['x-api-key']
+
+  if (!apiKey || apiKey !== process.env.API_KEY) {
     return res.status(401).json({ error: 'Não autorizado' })
   }
+
   next()
 })
 
+/**
+ * 🔒 ROTAS PROTEGIDAS
+ */
 app.use('/empresas', empresasRoutes)
 app.use('/alertas', alertasRoutes)
 app.use('/dte', dteRoutes)
 
-app.listen(process.env.PORT, () => {
-  console.log(`🔥 API rodando na porta ${process.env.PORT}`)
+const PORT = process.env.PORT || 3333
+app.listen(PORT, () => {
+  console.log(`🔥 API rodando na porta ${PORT}`)
 })
