@@ -1,0 +1,10 @@
+[
+  {
+    "cnpj": "04202080000110",
+    "tipo": "INTIMAÇÃO",
+    "numero": "2025/000123",
+    "prazo_final": "2026-02-10",
+    "valor": 12500.9,
+    "status": "NAO_LIDO"
+  }
+]
